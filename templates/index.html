@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐘 Elephant Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <header>
+            <h1>🐘 Система детекции слонов</h1>
+            <p>Загрузите изображение или видео для автоматического подсчёта слонов</p>
+        </header>
+
+        <!-- Статистика -->
+        <div class="stats-container" id="statsContainer">
+            <div class="stat-card">
+                <div class="stat-number" id="totalDetections">0</div>
+                <div class="stat-label">Всего обработок</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalElephants">0</div>
+                <div class="stat-label">Обнаружено слонов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="avgConfidence">0%</div>
+                <div class="stat-label">Средняя точность</div>
+            </div>
+        </div>
+
+        <!-- Загрузка файла -->
+        <div class="upload-section">
+            <div class="upload-box" id="uploadBox">
+                <input type="file" id="fileInput" accept="image/*,video/*" hidden>
+                <div class="upload-content" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">📁</div>
+                    <h3>Выберите файл</h3>
+                    <p>Изображение (JPG, PNG) или видео (MP4, AVI, MOV)</p>
+                    <button class="btn btn-primary">Выбрать файл</button>
+                </div>
+            </div>
+            
+            <div class="file-preview" id="filePreview" style="display: none;">
+                <h3>Предпросмотр:</h3>
+                <img id="previewImage" style="display: none; max-width: 100%; max-height: 300px;">
+                <video id="previewVideo" style="display: none; max-width: 100%; max-height: 300px;" controls></video>
+                <p id="fileName"></p>
+                <button class="btn btn-success" onclick="uploadFile()">🚀 Начать обработку</button>
+                <button class="btn btn-secondary" onclick="resetUpload()">✖ Отмена</button>
+            </div>
+        </div>
+
+        <!-- Прогресс -->
+        <div class="progress-section" id="progressSection" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="progressText">Обработка...</p>
+        </div>
+
+        <!-- Результаты -->
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h2>📊 Результаты детекции</h2>
+            <div class="result-card">
+                <div class="result-info">
+                    <div class="result-item">
+                        <span class="result-label">🐘 Обнаружено слонов:</span>
+                        <span class="result-value" id="elephantCount">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">🎯 Точность:</span>
+                        <span class="result-value" id="confidenceValue">-</span>
+                    </div>
+                </div>
+                <div class="result-image">
+                    <img id="resultImage" style="display: none; max-width: 100%; border-radius: 8px;">
+                    <video id="resultVideo" style="display: none; max-width: 100%; border-radius: 8px;" controls></video>
+                </div>
+                <div class="result-actions">
+                    <button class="btn btn-primary" onclick="downloadReport('pdf')">📄 Скачать PDF</button>
+                    <button class="btn btn-success" onclick="downloadReport('excel')">📊 Скачать Excel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- История -->
+        <div class="history-section">
+            <h2>📜 История обработок</h2>
+            <div class="history-container" id="historyContainer">
+                <p class="no-data">История пуста</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
